@@ -34,7 +34,7 @@ function DesignerBadge() {
   return (
     <div className="flex items-center gap-1.5 text-sm font-medium text-slate-500">
       <span>Designed by</span>
-      <a href="#" className="text-blue-600 hover:text-blue-700 transition-colors font-bold">
+      <a href="https://raagneet.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 transition-colors font-bold">
         @NEET
       </a>
     </div>
@@ -45,7 +45,7 @@ export function Footer() {
   const pathname = usePathname();
   const [activeOffice, setActiveOffice] = useState(0);
 
-  if (pathname === '/italy' || pathname === '/admin') return null;
+  if (pathname === '/italy') return null;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -104,8 +104,7 @@ export function Footer() {
                 { label: "Courses", href: "/courses" },
                 { label: "Scholarship", href: "/italy-scholarships" },
                 { label: "Services", href: "/services" },
-                { label: "About Us", href: "/about" },
-                { label: "Contact Us", href: "/#contact" }
+                { label: "About Us", href: "/about" }
               ].map((link, idx) => (
                 <li key={idx}>
                   <Link href={link.href} className="text-slate-500 hover:text-blue-600 transition-colors block py-0.5">

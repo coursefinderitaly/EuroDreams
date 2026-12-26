@@ -5,7 +5,6 @@ import { SocialMediaSection } from "@/components/sections/SocialMedia";
 import { RoadmapSection } from "@/components/sections/Roadmap";
 import { PricingSection } from "@/components/sections/Pricing";
 import { ProblemSolutionSection } from "@/components/sections/ProblemSolution";
-import { ContactUsSection } from "@/components/sections/ContactUs";
 import { TestimonialsSection } from "@/components/sections/Testimonials";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 
@@ -21,7 +20,6 @@ export default function Home() {
       <RoadmapSection />
       <PricingSection />
       <ProblemSolutionSection />
-      <ContactUsSection />
     </div>
   );
 }

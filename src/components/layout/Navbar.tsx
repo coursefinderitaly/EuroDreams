@@ -7,12 +7,8 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useModal } from "@/context/ModalContext";
-import { usePathname } from "next/navigation";
 
 export function Navbar() {
-  const pathname = usePathname();
-  if (pathname === "/admin") return null;
-
   const { openBookCall } = useModal();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
