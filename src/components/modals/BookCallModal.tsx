@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,7 @@ import { useModal } from "@/context/ModalContext";
 
 export function BookCallModal() {
   const { isBookCallOpen, closeBookCall } = useModal();
+  const [phone, setPhone] = useState("");
 
   return (
     <AnimatePresence>
@@ -45,11 +47,18 @@ export function BookCallModal() {
                  />
                </div>
                <div>
-                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number (WhatsApp)</label>
+                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number (WhatsApp) — 10 digits</label>
                  <input 
                    type="tel" 
+                   inputMode="numeric"
+                   pattern="[0-9]{10}"
+                   maxLength={10}
+                   minLength={10}
+                   autoComplete="tel-national"
+                   value={phone}
+                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                    className="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary/50" 
-                   placeholder="+91 9876543210"
+                   placeholder="10-digit mobile number"
                  />
                </div>
                <div>

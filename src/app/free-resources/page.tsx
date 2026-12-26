@@ -91,13 +91,20 @@ export default function FreeResourcesPage() {
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    const sanitizedValue =
+      name === "phone" ? value.replace(/\D/g, "").slice(0, 10) : value;
+    setFormData({ ...formData, [name]: sanitizedValue });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.phone) {
       setErrorMessage("Please fill in all fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(formData.phone)) {
+      setErrorMessage("Phone number must be exactly 10 digits (numbers only).");
       return;
     }
 
@@ -274,6 +281,8 @@ export default function FreeResourcesPage() {
                           placeholder="Your Name"
                           value={formData.name}
                           onChange={handleInputChange}
+                          maxLength={80}
+                          autoComplete="name"
                           className="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm font-medium"
                           required
                         />
@@ -286,16 +295,23 @@ export default function FreeResourcesPage() {
                           placeholder="your.email@example.com"
                           value={formData.email}
                           onChange={handleInputChange}
+                          maxLength={254}
+                          autoComplete="email"
                           className="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm font-medium"
                           required
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">WhatsApp / Phone Number</label>
+                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">WhatsApp / Phone Number (10 digits)</label>
                         <input
                           type="tel"
                           name="phone"
-                          placeholder="e.g. +91 98765 43210"
+                          inputMode="numeric"
+                          pattern="[0-9]{10}"
+                          maxLength={10}
+                          minLength={10}
+                          autoComplete="tel-national"
+                          placeholder="10-digit mobile number"
                           value={formData.phone}
                           onChange={handleInputChange}
                           className="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm font-medium"

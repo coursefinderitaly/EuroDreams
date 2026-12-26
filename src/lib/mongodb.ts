@@ -1,12 +1,5 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI as string;
-
-if (!MONGODB_URI) {
-  // In development/local without env, we can mock or throw
-  console.warn("Please define the MONGODB_URI environment variable inside .env.local");
-}
-
 let cached = (global as any).mongoose;
 
 if (!cached) {
@@ -14,22 +7,23 @@ if (!cached) {
 }
 
 export async function connectToDatabase() {
-  if (cached.conn) {
-    return cached.conn;
+  const MONGODB_URI = process.env.MONGODB_URI;
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI is not configured");
   }
 
-  if (!MONGODB_URI) {
-    throw new Error("MONGODB_URI missing. Cannot connect to database.");
+  if (cached.conn) {
+    return cached.conn;
   }
 
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
+      maxPoolSize: 10,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose;
-    });
+    cached.promise = mongoose.connect(MONGODB_URI, opts).then((m) => m);
   }
 
   try {
